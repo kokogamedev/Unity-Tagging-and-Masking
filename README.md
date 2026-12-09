@@ -74,3 +74,16 @@ Primarily useful when a lightweight, readable tagging mechanism with Inspector-b
 - Each script that uses the tag library requires a serialized reference to it
 
 ---
+
+### Developer Note: Why BitOperations Was Replaced
+
+Unity’s runtime assemblies do not include System.Numerics.BitOperations, even when the project
+targets .NET Standard 2.1. As a result, any code referencing BitOperations compiles in the Editor
+but fails during player builds with “BitOperations is inaccessible due to its protection level.”
+
+The Tag Masking System relies on trailing-zero detection to convert bitmask values into label
+indices. To preserve performance and avoid build failures, a custom BitOperations class was added.
+It provides constant-time, branch-predictable trailing-zero detection for both byte (8-bit) and
+int (32-bit) values. This implementation is safe for all Unity versions and scripting backends.
+
+Functionality is identical to BitOperations.TrailingZeroCount, with no measurable performance loss.

@@ -155,6 +155,25 @@ Custom property drawers render dropdown menus in the Inspector for fields marked
 
 ---
 
+#### 5. **`BitOperations` (PsigenVision.TagMasking)**
+
+##### Purpose:
+Provides fast, Unity‑compatible bit‑utility functions used internally by the Tag Masking System.  
+This replaces `System.Numerics.BitOperations`, which is unavailable in Unity’s runtime assemblies.
+
+##### Features:
+- Constant‑time trailing‑zero detection for both `byte` (8‑bit) and `int` (32‑bit) values.
+- Fully compatible with all Unity versions and all scripting backends.
+- Zero allocations, no loops, and branch‑predictable execution for high performance.
+- Used by `TagMaskLibrary` and `ByteTagMaskLibrary` to convert bitmask values into label indices.
+
+##### Why This Exists:
+Unity does not expose `System.Numerics.BitOperations` in player builds, even when using `.NET Standard 2.1`.  
+Packages relying on `BitOperations.TrailingZeroCount` will compile in the Editor but fail during builds.  
+This utility provides a safe, fast replacement that behaves identically for tag‑mask use cases.
+
+---
+
 ### **Summary of Component Responsibilities**
 
 | Component                    | Responsibility                                      |
@@ -167,5 +186,6 @@ Custom property drawers render dropdown menus in the Inspector for fields marked
 | **ByteTagMaskAttribute**     | Flags `byte` fields for 8-bit tag masks.           |
 | **TagMaskDrawer**            | Renders dropdowns for tag selection in Inspector.  |
 | **ByteTagMaskDrawer**        | Renders dropdowns for tag selection in Inspector.  |
+| **BitOperations**            | Provides fast trailing-zero utilities for masks.   |
 
 ---

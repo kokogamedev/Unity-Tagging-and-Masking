@@ -52,5 +52,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ---
 
+## [0.2.1] - 2026-12-08
+
+### Fixed
+- Replaced usage of System.Numerics.BitOperations, which is not available in Unity player builds.
+- Added custom BitOperations utility providing fast trailing-zero detection for byte and int masks.
+- Updated TagMaskLibrary and ByteTagMaskLibrary to use the new utility.
+
+### Notes
+Unity’s runtime environment does not expose BitOperations even under .NET Standard 2.1.  
+This fix ensures full build compatibility without sacrificing performance.
+
+---
+
 
 
